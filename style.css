@@ -21,6 +21,17 @@ header {
 .hero h1 { font-size: clamp(30px, 6vw, 46px); line-height: 1.15; margin: 0 0 14px; letter-spacing: -0.02em; }
 .hero h1 em { color: var(--amber); font-style: normal; }
 .hero p { margin: 0; opacity: .9; font-size: 18px; }
+.get { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+.store {
+  display: inline-flex; align-items: center; gap: 10px; padding: 9px 20px 9px 16px; border-radius: 12px;
+  background: #000; color: #fff; text-decoration: none; line-height: 1.15; font-size: 20px; font-weight: 600;
+}
+.store svg { width: 26px; height: 30px; }
+.store small { display: block; font-size: 12px; font-weight: 400; opacity: .85; }
+a.store:hover { background: #1c1c1c; }
+.store.soon { background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.35); cursor: default; font-size: 17px; }
+.store.soon svg { color: #A4C639; }
+.hero .note { margin-top: 14px; font-size: 15px; background: rgba(255,193,7,.18); border-left: 3px solid var(--amber); padding: 8px 12px; border-radius: 6px; }
 main.wrap { padding-top: 36px; padding-bottom: 56px; }
 main h1 { font-size: 30px; line-height: 1.2; margin: 0 0 6px; }
 main h2 { font-size: 20px; margin: 32px 0 8px; }
@@ -33,3 +44,20 @@ main h2 { font-size: 20px; margin: 32px 0 8px; }
 footer { border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; padding: 22px 0 40px; }
 footer .wrap { padding-top: 0; }
 footer a { margin-right: 16px; }
+
+/* Trang hướng dẫn */
+.bar b a { color: #fff; }
+.guide h3 { font-size: 17px; margin: 22px 0 6px; }
+.guide li { margin-bottom: 6px; }
+.tag { display: inline-block; background: var(--amber); color: #3b2c00; font-size: 11px; font-weight: 700; padding: 1px 7px; border-radius: 999px; vertical-align: 2px; white-space: nowrap; }
+.clips { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 18px; margin: 18px 0 8px; }
+.clip { margin: 0; text-align: center; }
+.clip video { width: 100%; max-width: 260px; aspect-ratio: 1206 / 2622; background: #10201d; border-radius: 26px; border: 6px solid #10201d; box-shadow: 0 8px 24px rgba(0,0,0,.18); }
+.clip figcaption { color: var(--muted); font-size: 14px; margin-top: 8px; }
+.home-guide { display: inline-block; margin-top: 22px; font-weight: 600; }
+@media (max-width: 520px) {
+  .bar { flex-wrap: wrap; row-gap: 6px; }
+  .bar nav { width: 100%; }
+  .bar nav a { margin: 0 16px 0 0; }
+  .store { font-size: 18px; }
+}
