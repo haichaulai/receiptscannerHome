@@ -61,3 +61,14 @@ footer a { margin-right: 16px; }
   .bar nav a { margin: 0 16px 0 0; }
   .store { font-size: 18px; }
 }
+
+/* Chọn ngôn ngữ (trang hướng dẫn) */
+html:not(.en) .l-en, html.en .l-vi { display: none !important; }
+.langs { display: inline-flex; border: 1px solid rgba(255,255,255,.5); border-radius: 999px; overflow: hidden; margin-left: 18px; }
+.langs button { background: none; border: 0; color: #fff; font: inherit; font-size: 13px; font-weight: 600; padding: 3px 11px; cursor: pointer; opacity: .8; }
+.langs button[aria-pressed="true"] { background: #fff; color: var(--teal); opacity: 1; }
+.note-en { background: var(--mint); border-left: 3px solid var(--teal); padding: 8px 12px; border-radius: 6px; font-size: 15px; }
+@media (max-width: 520px) {
+  .bar nav { order: 3; }
+  .langs { margin-left: 0; }
+}

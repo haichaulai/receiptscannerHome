@@ -7,17 +7,28 @@
   <meta name="description" content="Tất cả chức năng của Quét Hóa Đơn và hướng dẫn từng bước: chụp hóa đơn, gom đợt chi, quyết toán công tác, xuất PDF/Excel gửi kế toán.">
   <link rel="icon" href="icon.png">
   <link rel="stylesheet" href="style.css">
+  <script>
+    // Ngôn ngữ: ?lang=en|vi > lựa chọn đã lưu > ngôn ngữ trình duyệt.
+    (function () {
+      var q = new URLSearchParams(location.search).get('lang');
+      var saved = null; try { saved = localStorage.getItem('guideLang'); } catch (e) {}
+      var lang = q || saved || ((navigator.language || 'vi').toLowerCase().indexOf('vi') === 0 ? 'vi' : 'en');
+      if (lang === 'en') { document.documentElement.classList.add('en'); document.documentElement.lang = 'en'; }
+    })();
+  </script>
 </head>
 <body>
   <header>
     <div class="wrap">
       <div class="bar">
-        <img src="icon.png" alt=""><b><a href="index.html" style="color:#fff;text-decoration:none">Quét Hóa Đơn</a></b>
-        <nav><a href="huong-dan.html" aria-current="page">Hướng dẫn</a><a href="privacy.html">Bảo mật</a><a href="support.html">Hỗ trợ</a></nav>
+        <img src="icon.png" alt=""><b><a href="index.html" style="color:#fff;text-decoration:none"><span class="l-vi">Quét Hóa Đơn</span><span class="l-en">Receipt Scanner</span></a></b>
+        <nav><a href="huong-dan.html" aria-current="page"><span class="l-vi">Hướng dẫn</span><span class="l-en">Guide</span></a><a href="privacy.html"><span class="l-vi">Bảo mật</span><span class="l-en">Privacy</span></a><a href="support.html"><span class="l-vi">Hỗ trợ</span><span class="l-en">Support</span></a></nav>
+        <div class="langs" role="group" aria-label="Ngôn ngữ / Language"><button type="button" data-lang="vi">VI</button><button type="button" data-lang="en">EN</button></div>
       </div>
     </div>
   </header>
   <main class="wrap guide">
+  <div class="l-vi" lang="vi">
     <h1>Chức năng &amp; hướng dẫn sử dụng</h1>
     <div class="meta">
       <a href="#chuc-nang">Chức năng</a> · <a href="#bat-dau">Bắt đầu</a> · <a href="#hang-ngay">Dùng hằng ngày</a> ·
@@ -125,6 +136,117 @@
 </div>
 
     <p class="lang">Còn thắc mắc? Xem <a href="support.html">trang Hỗ trợ</a> hoặc gửi email cho chúng tôi.</p>
+  </div>
+  <div class="l-en" lang="en">
+    <h1>Features &amp; user guide</h1>
+    <div class="meta">
+      <a href="#features">Features</a> · <a href="#start">Getting started</a> · <a href="#daily">Everyday use</a> ·
+      <a href="#month-end">Month end</a> · <a href="#trips">Business trips</a> · <a href="#settings">Settings</a>
+    </div>
+    <p>Items tagged <span class="tag">5.0</span> <span class="tag">6.0</span> are available from that version on. Update the app in the App Store to get every feature.</p>
+    <p class="note-en">The app is called <b>Receipts</b> on your Home Screen when your iPhone is set to English, and all labels below match the English app. The clips show the app in Vietnamese; the screens are the same.</p>
+
+    <h2 id="features">Features</h2>
+    <div class="cards">
+      <div class="card"><b>Scan &amp; read receipts</b>Finds the edges, flattens and sharpens the photo. Reads the merchant, date, total, VAT and line items on your device: photos are never uploaded. Works with Vietnamese and foreign receipts.</div>
+      <div class="card"><b>Scan many in a row</b>Scan a whole stack in one go. The app reads them one by one and puts them in "Needs review".</div>
+      <div class="card"><b>Multi-page receipts <span class="tag">6.0</span></b>Long receipt? Add page 2, 3… The app reads the new page and the PDF prints every page.</div>
+      <div class="card"><b>E-invoices (XML)</b>Import Vietnamese e-invoice XML or ZIP files from Mail or Files. Duplicates are skipped.</div>
+      <div class="card"><b>Categories &amp; tags</b>Food &amp; drinks, Transport, Client entertainment… or your own categories with keywords for automatic sorting. Add your own tags like #project-a <span class="tag">6.0</span></div>
+      <div class="card"><b>Split receipts <span class="tag">6.0</span></b>Split one receipt across several categories or payment sources (your money, company card…), or item by item.</div>
+      <div class="card"><b>Batches &amp; reimbursement</b>Group receipts by trip or project and track them from Draft → Submitted → Reimbursed.</div>
+      <div class="card"><b>Trip settlement <span class="tag">5.0</span></b>Enter your cash advance and the app works out whether the company owes you or you owe the company.</div>
+      <div class="card"><b>Budgets</b>A monthly budget and per-category budgets, with alerts at 80% and 100%. Budget widget for the Home Screen and Lock Screen <span class="tag">5.0</span></div>
+      <div class="card"><b>Multiple currencies</b>USD, EUR, JPY… receipts are converted to your default currency. Vietcombank exchange rates update daily <span class="tag">6.0</span></div>
+      <div class="card"><b>Recurring expenses</b>Rent, internet, Netflix… recorded automatically on the day you set each month.</div>
+      <div class="card"><b>Statistics &amp; annual report</b>Charts by month, category and payment source. The annual report shows total VAT and your top 5 merchants <span class="tag">5.0</span></div>
+      <div class="card"><b>Export reports</b>PDF with a photo of every receipt, Excel, CSV and a payment request form. Email it straight to your accountant <span class="tag">6.0</span></div>
+      <div class="card"><b>Warranty tracking <span class="tag">5.0</span></b>Set a warranty period for things you buy and get a reminder 30 days before it ends.</div>
+      <div class="card"><b>Siri &amp; Spotlight <span class="tag">6.0</span></b>Ask Siri what you spent this month or how much budget is left, or add an expense by voice. Find receipts from iPhone search.</div>
+      <div class="card"><b>iPhone &amp; iPad, private</b>Sync iPhone and iPad through iCloud, automatic iCloud backup, Face ID lock. No account needed.</div>
+    </div>
+
+    <h2 id="start">1. Getting started</h2>
+    <ol>
+      <li>Download the app from the <a href="https://apps.apple.com/app/id6843667378">App Store</a> (iPhone, iPad). No sign-up needed.</li>
+      <li>In <b>Settings</b>, choose your <b>Default currency</b> (for example USD or VND) and fill in <b>Report details</b> (name, company, department) to print on your reports.</li>
+      <li>Turn on <b>Auto backup to iCloud</b> so you keep your receipts when you change phones.</li>
+    </ol>
+
+    <h2 id="daily">2. Everyday use</h2>
+    <h3>Scan a receipt</h3>
+    <ol>
+      <li>On the <b>Receipts</b> tab, tap <b>Scan receipt</b>. Lay the receipt flat in good light, fully inside the frame. You can scan several in a row.</li>
+      <li>Already have a photo (or a screenshot of an online receipt)? Tap the <b>photo library</b> icon at the top of the home screen.</li>
+      <li>The app fills in the merchant, date, amount and category. Check it, fix anything if needed, then tap <b>Save</b>.</li>
+      <li>Receipts the app wasn't sure about appear under <b>Needs review</b> at the top of the home screen. Receipts with no readable amount are marked <b>Manual entry</b> so you can type it in.</li>
+    </ol>
+    <h3>E-invoices</h3>
+    <p>Open the email with the XML/ZIP e-invoice → touch and hold the file → <b>Share</b> → choose <b>Receipts</b>. Or tap <b>Import e-invoice (XML)</b> on the home screen and pick the file in Files.</p>
+    <h3>On the Receipt details screen</h3>
+    <ul>
+      <li><b>Category, Paid with, Batch, Note</b>: tap to choose.</li>
+      <li><b>Add page</b> <span class="tag">6.0</span>: tap the tile with a + next to the photo to scan or pick the next page. Tap a photo to see it full screen and swipe to move between pages.</li>
+      <li><b>Split receipt</b> <span class="tag">6.0</span>: open <i>Split receipt</i> → <b>Add part</b>, choose a category / payment source and an amount (or tick the items). The rest stays in the main category.</li>
+      <li><b>Tags</b> <span class="tag">6.0</span>: tap <b>Add tag</b>, type a new tag or pick one you've used.</li>
+      <li><b>Foreign currency</b>: choose the currency and the app fills in your saved rate. Tap the download icon in the rate field to get today's rate <span class="tag">6.0</span></li>
+      <li><b>Warranty</b> <span class="tag">5.0</span>: choose 6 / 12 / 24 / 36 months or pick an end date.</li>
+    </ul>
+<div class="clips">
+    <figure class="clip"><video src="clips/chi-tiet.mp4" muted loop playsinline preload="none" poster="clips/chi-tiet.jpg"></video><figcaption>Receipt details</figcaption></figure>
+    <figure class="clip"><video src="clips/nhieu-trang.mp4" muted loop playsinline preload="none" poster="clips/nhieu-trang.jpg"></video><figcaption>Multi-page receipt, swipe through the pages</figcaption></figure>
+    <figure class="clip"><video src="clips/chia-hoa-don.mp4" muted loop playsinline preload="none" poster="clips/chia-hoa-don.jpg"></video><figcaption>Split a receipt by item</figcaption></figure>
+    <figure class="clip"><video src="clips/gan-nhan.mp4" muted loop playsinline preload="none" poster="clips/gan-nhan.jpg"></video><figcaption>Add a tag, then Save</figcaption></figure>
+</div>
+    <h3>Search and filter</h3>
+    <p>Type in the search box on the home screen (merchant, note, invoice number, tag). Tap <b>Filter</b> next to the search box to filter by date, category, payment source, batch, amount range or tag.</p>
+<div class="clips">
+    <figure class="clip"><video src="clips/trang-chu.mp4" muted loop playsinline preload="none" poster="clips/trang-chu.jpg"></video><figcaption>Home: budget, search, filters</figcaption></figure>
+</div>
+
+    <h2 id="month-end">3. Month end: send the report to your accountant</h2>
+    <ol>
+      <li>Open the <b>Export</b> tab. Choose a batch or a date range (for example This month).</li>
+      <li>Choose a format: <b>PDF</b> (with receipt photos), <b>Excel</b>, <b>CSV</b> or <b>Payment request (PDF)</b>.</li>
+      <li>Tap <b>Export &amp; share</b> and send it by Mail, WhatsApp, Drive… <br>Or tap the <b>mail button</b> next to it <span class="tag">6.0</span>: the first time, enter your <b>Accountant email</b>; after that Mail opens with the report attached and you just tap Send. Once sent, the batch is marked <i>Submitted</i>.</li>
+      <li>When the company pays you back, open the batch and mark it <b>Reimbursed</b>.</li>
+    </ol>
+    <p>Turn on <b>Month-end reminder</b> in Settings and the app reminds you to export.</p>
+<div class="clips">
+    <figure class="clip"><video src="clips/xuat-bao-cao.mp4" muted loop playsinline preload="none" poster="clips/xuat-bao-cao.jpg"></video><figcaption>Export a report, send to accountant</figcaption></figure>
+    <figure class="clip"><video src="clips/thong-ke.mp4" muted loop playsinline preload="none" poster="clips/thong-ke.jpg"></video><figcaption>Statistics and annual report</figcaption></figure>
+</div>
+
+    <h2 id="trips">4. Business trips</h2>
+    <ol>
+      <li><b>Batches</b> tab → create a <b>New batch</b>, for example "Da Nang trip".</li>
+      <li>In the batch, open <b>Business trip</b> <span class="tag">5.0</span>: enter the destination, dates and your <b>Cash advance</b>.</li>
+      <li>When you scan receipts on the trip, choose this batch. For receipts paid with the <b>company card</b>, set Paid with to the company card: they are not deducted from the advance.</li>
+      <li>At the end of the trip, the settlement shows whether the company still owes you or you need to return money. PDF / Excel exports include the settlement line.</li>
+    </ol>
+<div class="clips">
+    <figure class="clip"><video src="clips/cong-tac.mp4" muted loop playsinline preload="none" poster="clips/cong-tac.jpg"></video><figcaption>Business trip: advance and settlement</figcaption></figure>
+</div>
+
+    <h2 id="settings">5. Useful settings</h2>
+    <ul>
+      <li><b>Monthly budget</b> and per-category budgets (Settings → Categories): alerts at 80% and 100%.</li>
+      <li><b>Categories</b>: create your own and add <b>Keywords</b> (for example "uber, grab") so receipts land in the right category.</li>
+      <li><b>Recurring expenses</b>: add monthly costs and the app records them on the right day.</li>
+      <li><b>Exchange rates</b>: view and edit rates, turn on <b>Update rates daily</b> <span class="tag">6.0</span></li>
+      <li><b>Sync iPhone &amp; iPad</b>: turn it on on both devices with the same iCloud account.</li>
+      <li><b>Back up data / Restore from backup</b>: save a backup file to Files or a computer; restoring merges into your current data and deletes nothing.</li>
+      <li><b>Lock with Face ID / fingerprint</b>: ask to unlock when opening the app.</li>
+      <li><b>Recently deleted</b>: deleted receipts stay here for 30 days and can be restored.</li>
+      <li><b>Widget</b> <span class="tag">5.0</span>: touch and hold the Home Screen → + button → search "Receipts" to add the budget widget.</li>
+      <li><b>Siri</b> <span class="tag">6.0</span>: say "Hey Siri, how much did I spend this month in Receipts", "How much budget is left in Receipts" or "Add an expense in Receipts".</li>
+    </ul>
+<div class="clips">
+    <figure class="clip"><video src="clips/cai-dat.mp4" muted loop playsinline preload="none" poster="clips/cai-dat.jpg"></video><figcaption>Settings and Warranties</figcaption></figure>
+</div>
+
+    <p class="lang">Still have questions? See the <a href="support.html#en">Support page</a> or email us.</p>
+  </div>
   </main>
   <script>
     // Clip chỉ chạy khi cuộn tới, rời khỏi màn hình thì dừng.
@@ -133,7 +255,27 @@
       if (e.isIntersecting) { v.preload = 'auto'; v.play().catch(() => {}); } else v.pause();
     }), { threshold: 0.4 });
     document.querySelectorAll('video').forEach(v => io.observe(v));
+
+    const titles = {
+      vi: ['Chức năng & hướng dẫn sử dụng — Quét Hóa Đơn', 'Tất cả chức năng của Quét Hóa Đơn và hướng dẫn từng bước: chụp hóa đơn, gom đợt chi, quyết toán công tác, xuất PDF/Excel gửi kế toán.'],
+      en: ['Features & user guide — Receipt Scanner', 'Every feature of Receipt Scanner with step-by-step guides: scan receipts, group them into batches, settle business trips, export PDF/Excel for your accountant.'],
+    };
+    function setLang(lang) {
+      const root = document.documentElement;
+      root.classList.toggle('en', lang === 'en');
+      root.lang = lang;
+      document.title = titles[lang][0];
+      document.querySelector('meta[name=description]').content = titles[lang][1];
+      document.querySelectorAll('.langs button').forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === lang));
+      document.querySelectorAll('video').forEach(v => v.pause());
+    }
+    document.querySelectorAll('.langs button').forEach(b => b.addEventListener('click', () => {
+      try { localStorage.setItem('guideLang', b.dataset.lang); } catch (e) {}
+      const u = new URL(location); u.searchParams.delete('lang'); history.replaceState(null, '', u);
+      setLang(b.dataset.lang);
+    }));
+    setLang(document.documentElement.classList.contains('en') ? 'en' : 'vi');
   </script>
-  <footer><div class="wrap"><a href="huong-dan.html">Hướng dẫn</a><a href="privacy.html">Chính sách bảo mật</a><a href="support.html">Hỗ trợ</a></div></footer>
+  <footer><div class="wrap"><a href="huong-dan.html"><span class="l-vi">Hướng dẫn</span><span class="l-en">Guide</span></a><a href="privacy.html"><span class="l-vi">Chính sách bảo mật</span><span class="l-en">Privacy policy</span></a><a href="support.html"><span class="l-vi">Hỗ trợ</span><span class="l-en">Support</span></a></div></footer>
 </body>
 </html>
