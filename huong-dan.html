@@ -1,5 +1,9 @@
 <!doctype html>
-<html lang="vi">
+<html lang="vi"
+  data-title-vi="Chức năng &amp; hướng dẫn sử dụng — Quét Hóa Đơn"
+  data-title-en="Features &amp; user guide — Receipt Scanner"
+  data-desc-vi="Tất cả chức năng của Quét Hóa Đơn và hướng dẫn từng bước: chụp hóa đơn, gom đợt chi, quyết toán công tác, xuất PDF/Excel gửi kế toán."
+  data-desc-en="Every feature of Receipt Scanner with step-by-step guides: scan receipts, group them into batches, settle business trips, export PDF/Excel for your accountant.">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -7,15 +11,7 @@
   <meta name="description" content="Tất cả chức năng của Quét Hóa Đơn và hướng dẫn từng bước: chụp hóa đơn, gom đợt chi, quyết toán công tác, xuất PDF/Excel gửi kế toán.">
   <link rel="icon" href="icon.png">
   <link rel="stylesheet" href="style.css">
-  <script>
-    // Ngôn ngữ: ?lang=en|vi > lựa chọn đã lưu > ngôn ngữ trình duyệt.
-    (function () {
-      var q = new URLSearchParams(location.search).get('lang');
-      var saved = null; try { saved = localStorage.getItem('guideLang'); } catch (e) {}
-      var lang = q || saved || ((navigator.language || 'vi').toLowerCase().indexOf('vi') === 0 ? 'vi' : 'en');
-      if (lang === 'en') { document.documentElement.classList.add('en'); document.documentElement.lang = 'en'; }
-    })();
-  </script>
+  <script src="lang.js"></script>
 </head>
 <body>
   <header>
@@ -245,7 +241,7 @@
     <figure class="clip"><video src="clips/en/cai-dat.mp4" muted loop playsinline preload="none" poster="clips/en/cai-dat.jpg"></video><figcaption>Settings and Warranties</figcaption></figure>
 </div>
 
-    <p class="lang">Still have questions? See the <a href="support.html#en">Support page</a> or email us.</p>
+    <p class="lang">Still have questions? See the <a href="support.html">Support page</a> or email us.</p>
   </div>
   </main>
   <script>
@@ -256,25 +252,6 @@
     }), { threshold: 0.4 });
     document.querySelectorAll('video').forEach(v => io.observe(v));
 
-    const titles = {
-      vi: ['Chức năng & hướng dẫn sử dụng — Quét Hóa Đơn', 'Tất cả chức năng của Quét Hóa Đơn và hướng dẫn từng bước: chụp hóa đơn, gom đợt chi, quyết toán công tác, xuất PDF/Excel gửi kế toán.'],
-      en: ['Features & user guide — Receipt Scanner', 'Every feature of Receipt Scanner with step-by-step guides: scan receipts, group them into batches, settle business trips, export PDF/Excel for your accountant.'],
-    };
-    function setLang(lang) {
-      const root = document.documentElement;
-      root.classList.toggle('en', lang === 'en');
-      root.lang = lang;
-      document.title = titles[lang][0];
-      document.querySelector('meta[name=description]').content = titles[lang][1];
-      document.querySelectorAll('.langs button').forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === lang));
-      document.querySelectorAll('video').forEach(v => v.pause());
-    }
-    document.querySelectorAll('.langs button').forEach(b => b.addEventListener('click', () => {
-      try { localStorage.setItem('guideLang', b.dataset.lang); } catch (e) {}
-      const u = new URL(location); u.searchParams.delete('lang'); history.replaceState(null, '', u);
-      setLang(b.dataset.lang);
-    }));
-    setLang(document.documentElement.classList.contains('en') ? 'en' : 'vi');
   </script>
   <footer><div class="wrap"><a href="huong-dan.html"><span class="l-vi">Hướng dẫn</span><span class="l-en">Guide</span></a><a href="privacy.html"><span class="l-vi">Chính sách bảo mật</span><span class="l-en">Privacy policy</span></a><a href="support.html"><span class="l-vi">Hỗ trợ</span><span class="l-en">Support</span></a></div></footer>
 </body>

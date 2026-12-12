@@ -1,24 +1,27 @@
 <!doctype html>
-<html lang="vi">
+<html lang="vi" data-title-vi="Chính sách bảo mật — Quét Hóa Đơn" data-title-en="Privacy policy — Receipt Scanner">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Chính sách bảo mật — Quét Hóa Đơn</title>
   <link rel="icon" href="icon.png">
   <link rel="stylesheet" href="style.css">
+  <script src="lang.js"></script>
 </head>
 <body>
   <header>
     <div class="wrap">
       <div class="bar">
-        <img src="icon.png" alt=""><b><a href="index.html" style="color:#fff;text-decoration:none">Quét Hóa Đơn</a></b>
-        <nav><a href="huong-dan.html">Hướng dẫn</a><a href="privacy.html" aria-current="page">Bảo mật</a><a href="support.html">Hỗ trợ</a></nav>
+        <img src="icon.png" alt=""><b><a href="index.html" style="color:#fff;text-decoration:none"><span class="l-vi">Quét Hóa Đơn</span><span class="l-en">Receipt Scanner</span></a></b>
+        <nav><a href="huong-dan.html"><span class="l-vi">Hướng dẫn</span><span class="l-en">Guide</span></a><a href="privacy.html" aria-current="page"><span class="l-vi">Bảo mật</span><span class="l-en">Privacy</span></a><a href="support.html"><span class="l-vi">Hỗ trợ</span><span class="l-en">Support</span></a></nav>
+        <div class="langs" role="group" aria-label="Ngôn ngữ / Language"><button type="button" data-lang="vi">VI</button><button type="button" data-lang="en">EN</button></div>
       </div>
     </div>
   </header>
   <main class="wrap">
+  <div class="l-vi" lang="vi">
     <h1>Chính sách bảo mật</h1>
-    <div class="meta">Áp dụng cho ứng dụng Quét Hóa Đơn (ReceiptScanner) · Cập nhật lần cuối: 08/12/2026 · <a href="#en">English</a></div>
+    <div class="meta">Áp dụng cho ứng dụng Quét Hóa Đơn (ReceiptScanner) · Cập nhật lần cuối: 08/12/2026</div>
 
     <p>Quét Hóa Đơn ("Ứng dụng") giúp bạn chụp, lưu và xuất báo cáo hóa đơn. Ứng dụng được thiết kế để <strong>dữ liệu của bạn ở lại trên điện thoại của bạn</strong>.</p>
 
@@ -55,20 +58,47 @@
     <h2>9. Liên hệ</h2>
     <p>Email: <a href="mailto:haichaulai@gmail.com">haichaulai@gmail.com</a></p>
 
-    <section class="lang" id="en">
-      <h1>Privacy Policy</h1>
-      <div class="meta">Quét Hóa Đơn (ReceiptScanner) · Last updated: December 8, 2026</div>
-      <p>All receipt photos and the information you enter are stored <strong>locally on your device</strong>. There is no account and no server.</p>
-      <p><strong>Permissions.</strong> The camera and photo library are used only when you choose to scan or import a receipt; only the photos you pick are read.</p>
-      <p><strong>Text recognition.</strong> OCR runs <strong>on-device</strong> using Google ML Kit; receipt images and contents are not uploaded. ML Kit may send diagnostic and performance data (device type, OS version, SDK version, latency) to Google to maintain the SDK. This data contains no receipt content and is not used to identify you.</p>
-      <p><strong>Sharing.</strong> Data leaves your device only when you export a report or create a backup and share/save it through the system share sheet. Receipt contents are never sent to advertisers or analytics services.</p>
-      <p><strong>Ads &amp; tracking.</strong> The app is free and shows ads from Google AdMob, which may collect your device advertising identifier (IDFA/Android advertising ID), approximate location derived from your IP address and ad interaction data to serve and measure ads and prevent fraud. On iOS the IDFA is only used if you allow tracking; otherwise ads are non-personalized. Users in the EU/UK are asked for GDPR consent and can change it in the app's Settings.</p>
-      <p><strong>Analytics &amp; crash reports.</strong> Firebase Analytics and Crashlytics (Google) receive event types and counts (e.g. "exported a PDF"), device model, OS version and crash details. No receipt content, not linked to your identity.</p>
-      <p><strong>Deletion.</strong> Delete any receipt in the app (kept in Recently Deleted for 30 days); uninstalling removes all data from the device.</p>
-      <p><strong>Children.</strong> The app is not directed to children under 13.</p>
-      <p><strong>Contact:</strong> <a href="mailto:haichaulai@gmail.com">haichaulai@gmail.com</a></p>
-    </section>
+  </div>
+  <div class="l-en" lang="en">
+    <h1>Privacy policy</h1>
+    <div class="meta">Applies to the Receipt Scanner app (Quét Hóa Đơn) · Last updated: December 8, 2026</div>
+
+    <p>Receipt Scanner ("the App") helps you scan, keep and export your receipts. The App is designed so that <strong>your data stays on your phone</strong>.</p>
+
+    <h2>1. Data the App handles</h2>
+    <p>Receipt photos and the information you enter (merchant, date, amount, category, note, batch, report details). All of it is stored <strong>locally on your device</strong>. The App has no account and no server of its own, and does not send this data anywhere.</p>
+
+    <h2>2. Permissions</h2>
+    <ul>
+      <li><strong>Camera:</strong> used only when you tap "Scan receipt".</li>
+      <li><strong>Photo library:</strong> used only when you choose to import existing photos; the App reads only the photos you pick.</li>
+    </ul>
+
+    <h2>3. Text recognition (OCR)</h2>
+    <p>Text on receipts is read <strong>on your device</strong> using Google ML Kit; receipt images and contents are <strong>not</strong> uploaded to any server. ML Kit may send Google some diagnostic and performance data (for example device type, OS version, SDK version, processing time) to maintain and improve the SDK. This data contains no receipt content and is not used to identify you. See the <a href="https://developers.google.com/ml-kit/terms">ML Kit Terms</a>.</p>
+
+    <h2>4. Sharing your data</h2>
+    <p>Data leaves your device only when <strong>you</strong> export a report (PDF/CSV) or create a backup and choose where to share or save it through the system share sheet (for example Mail, WhatsApp, Drive, iCloud Drive). It is then subject to the policy of the service you chose. Receipt contents (photos, merchant names, amounts) are never sent to advertisers or analytics services.</p>
+
+    <h2>5. Ads &amp; tracking</h2>
+    <p>The App is free and shows ads from <strong>Google AdMob</strong>. AdMob may collect your device advertising identifier (IDFA on iOS, advertising ID on Android), approximate location derived from your IP address, and ad interaction data to serve and measure ads and prevent fraud. On iOS, the App uses the IDFA only if you allow it in the "Allow tracking" prompt; if you decline, you still see ads but they are not personalized. You can change this in iPhone Settings → Privacy &amp; Security → Tracking. Users in the EU/UK are asked for consent under the GDPR and can change their choice in the App's Settings. See <a href="https://policies.google.com/technologies/ads">how Google uses advertising data</a>.</p>
+
+    <h2>5b. Analytics &amp; crash reports</h2>
+    <p>The App uses <strong>Firebase Analytics</strong> and <strong>Firebase Crashlytics</strong> (Google) to learn which features are used and to fix crashes. The data sent includes event types (for example "scanned", "exported a PDF"), counts, device model, OS version and crash details; it contains no receipt content and is not linked to your identity. See <a href="https://firebase.google.com/support/privacy">Privacy and Security in Firebase</a>.</p>
+
+    <h2>6. Storage &amp; deletion</h2>
+    <p>You can delete receipts in the App; deleted receipts stay in Recently deleted for 30 days and are then removed permanently. Uninstalling the App deletes all its data from the device. Operating-system backups (iCloud/Google), if you turned them on, follow your own settings.</p>
+
+    <h2>7. Children</h2>
+    <p>The App is not directed to children under 13 and does not knowingly collect data from children.</p>
+
+    <h2>8. Changes to this policy</h2>
+    <p>When this policy changes, the date at the top of this page is updated.</p>
+
+    <h2>9. Contact</h2>
+    <p>Email: <a href="mailto:haichaulai@gmail.com">haichaulai@gmail.com</a></p>
+  </div>
   </main>
-  <footer><div class="wrap"><a href="index.html">Trang chủ</a><a href="support.html">Hỗ trợ</a></div></footer>
+  <footer><div class="wrap"><a href="index.html"><span class="l-vi">Trang chủ</span><span class="l-en">Home</span></a><a href="huong-dan.html"><span class="l-vi">Hướng dẫn</span><span class="l-en">Guide</span></a><a href="support.html"><span class="l-vi">Hỗ trợ</span><span class="l-en">Support</span></a></div></footer>
 </body>
 </html>

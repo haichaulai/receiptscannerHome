@@ -1,5 +1,9 @@
 <!doctype html>
-<html lang="vi">
+<html lang="vi"
+  data-title-vi="Quét Hóa Đơn — chụp, gom và xuất báo cáo hóa đơn"
+  data-title-en="Receipt Scanner — scan, organize and export receipts"
+  data-desc-vi="Chụp hóa đơn tự cắt viền, tự đọc số tiền và ngày tháng, cuối tháng 1 chạm xuất PDF và Excel gửi kế toán. Dữ liệu chỉ lưu trên điện thoại."
+  data-desc-en="Scan receipts with automatic edge detection, read the amount and date on your phone, and send a PDF or Excel expense report to your accountant in one tap. Your data stays on your phone.">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -10,43 +14,53 @@
   <meta property="og:image" content="og.png">
   <link rel="icon" href="icon.png">
   <link rel="stylesheet" href="style.css">
+  <script src="lang.js"></script>
 </head>
 <body>
   <header>
     <div class="wrap">
       <div class="bar">
-        <img src="icon.png" alt=""><b>Quét Hóa Đơn</b>
-        <nav><a href="huong-dan.html">Hướng dẫn</a><a href="privacy.html">Bảo mật</a><a href="support.html">Hỗ trợ</a></nav>
+        <img src="icon.png" alt=""><b><span class="l-vi">Quét Hóa Đơn</span><span class="l-en">Receipt Scanner</span></b>
+        <nav><a href="huong-dan.html"><span class="l-vi">Hướng dẫn</span><span class="l-en">Guide</span></a><a href="privacy.html"><span class="l-vi">Bảo mật</span><span class="l-en">Privacy</span></a><a href="support.html"><span class="l-vi">Hỗ trợ</span><span class="l-en">Support</span></a></nav>
+        <div class="langs" role="group" aria-label="Ngôn ngữ / Language"><button type="button" data-lang="vi">VI</button><button type="button" data-lang="en">EN</button></div>
       </div>
       <div class="hero">
-        <h1>Chụp hóa đơn.<br>Cuối tháng <em>1 chạm</em> gửi kế toán.</h1>
-        <p>Tự cắt viền · Tự đọc số tiền &amp; ngày · Xuất PDF &amp; Excel</p>
+        <h1 class="l-vi">Chụp hóa đơn.<br>Cuối tháng <em>1 chạm</em> gửi kế toán.</h1>
+        <h1 class="l-en">Snap your receipts.<br>Send the expense report in <em>one tap</em>.</h1>
+        <p class="l-vi">Tự cắt viền · Tự đọc số tiền &amp; ngày · Xuất PDF &amp; Excel</p>
+        <p class="l-en">Auto edge detection · Reads amount &amp; date · PDF &amp; Excel export</p>
         <div class="get" id="tai">
           <a class="store" href="https://apps.apple.com/app/id6843667378">
             <svg viewBox="0 0 384 512" aria-hidden="true"><path fill="currentColor" d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg>
-            <span><small>Tải về trên</small>App Store</span>
+            <span><small><span class="l-vi">Tải về trên</span><span class="l-en">Download on the</span></small>App Store</span>
           </a>
           <span class="store soon" aria-disabled="true">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.6 9.48l1.84-3.18a.4.4 0 0 0-.69-.4l-1.86 3.22a11.4 11.4 0 0 0-9.78 0L5.25 5.9a.4.4 0 0 0-.69.4L6.4 9.48A10.8 10.8 0 0 0 1 18h22a10.8 10.8 0 0 0-5.4-8.52zM7 15.25a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5zm10 0a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5z"/></svg>
-            <span><small>Android</small>Đang phát triển</span>
+            <span><small>Android</small><span class="l-vi">Đang phát triển</span><span class="l-en">In development</span></span>
           </span>
         </div>
-        <p class="note" id="android-note" hidden>Bản Android chưa hoàn thiện, hiện app mới có trên iPhone và iPad. Mời bạn quay lại sau nhé!</p>
+        <p class="note" id="android-note" hidden><span class="l-vi">Bản Android chưa hoàn thiện, hiện app mới có trên iPhone và iPad. Mời bạn quay lại sau nhé!</span><span class="l-en">The Android version isn't ready yet. For now the app is available on iPhone and iPad. Please check back later!</span></p>
       </div>
     </div>
   </header>
   <main class="wrap">
-    <div class="cards">
+    <div class="cards l-vi">
       <div class="card"><b>Chụp là xong</b>Tự bắt viền, nắn phẳng, rõ nét như máy scan.</div>
       <div class="card"><b>Tự điền thông tin</b>Đọc tên nơi chi, ngày và tổng tiền ngay trên máy.</div>
       <div class="card"><b>Gom theo đợt chi</b>Theo dõi hoàn ứng: Nháp → Đã gửi → Đã hoàn tiền.</div>
       <div class="card"><b>Riêng tư</b>Không tài khoản, không máy chủ. Dữ liệu ở trên điện thoại của bạn.</div>
     </div>
-    <a class="home-guide" href="huong-dan.html">Xem tất cả chức năng và hướng dẫn sử dụng (có video) →</a>
+    <div class="cards l-en">
+      <div class="card"><b>Just snap it</b>Finds the edges and flattens the photo, sharp as a scanner.</div>
+      <div class="card"><b>Fills itself in</b>Reads the merchant, date and total right on your phone.</div>
+      <div class="card"><b>Group into batches</b>Track reimbursement: Draft → Submitted → Reimbursed.</div>
+      <div class="card"><b>Private</b>No account, no server. Your data stays on your phone.</div>
+    </div>
+    <a class="home-guide" href="huong-dan.html"><span class="l-vi">Xem tất cả chức năng và hướng dẫn sử dụng (có video) →</span><span class="l-en">See every feature and the user guide (with videos) →</span></a>
   </main>
   <script>
     if (/android/i.test(navigator.userAgent)) document.getElementById('android-note').hidden = false;
   </script>
-  <footer><div class="wrap"><a href="huong-dan.html">Hướng dẫn</a><a href="privacy.html">Chính sách bảo mật</a><a href="support.html">Hỗ trợ</a></div></footer>
+  <footer><div class="wrap"><a href="huong-dan.html"><span class="l-vi">Hướng dẫn</span><span class="l-en">Guide</span></a><a href="privacy.html"><span class="l-vi">Chính sách bảo mật</span><span class="l-en">Privacy policy</span></a><a href="support.html"><span class="l-vi">Hỗ trợ</span><span class="l-en">Support</span></a></div></footer>
 </body>
 </html>
